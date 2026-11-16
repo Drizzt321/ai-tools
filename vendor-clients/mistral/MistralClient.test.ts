@@ -272,6 +272,12 @@ describe("CLI query modes via dispatch (subprocess, no key in env)", () => {
     expect(r.stdout).toContain("--timeout");
   });
 
+  test("--help states the default timeout is 5 minutes (300000 ms)", () => {
+    const r = run("--help");
+    expect(r.code).toBe(0);
+    expect(r.stdout).toContain("(default: 300000)");
+  });
+
   test("a call with no key -> exit 0 + setup-required naming MISTRAL_API_KEY", () => {
     const r = run("--prompt", "x", "--no-log");
     expect(r.code).toBe(0);

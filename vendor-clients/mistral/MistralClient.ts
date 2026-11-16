@@ -36,7 +36,10 @@ import { loadEnv } from "../core/config.ts";
 import { fetchTransport, type MistralTransport, type TransportResponse } from "./MistralTransport.ts";
 
 export const MISTRAL_CHAT_URL = "https://api.mistral.ai/v1/chat/completions";
-const DEFAULT_TIMEOUT_MS = 180_000;
+// 5 minutes. Mistral responds more slowly than the other vendors, and this client is used for
+// large one-shot prompts (reviews, stress tests) rather than interactive turns; a high-thinking
+// review of a ~100-line document took about 3.5 minutes, past the old 3-minute default.
+const DEFAULT_TIMEOUT_MS = 300_000;
 const CATALOG_PATH = join(import.meta.dirname, "mistral-models.json");
 const KEY_VAR = "MISTRAL_API_KEY";
 
