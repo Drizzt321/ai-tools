@@ -23,12 +23,14 @@ Three principles make it work:
 - **Self-describing.** Each KB carries a `DOCUMENT-MAP.md` that indexes every live file and says when
   to load it -- the agent's entry point for deciding what's relevant to the current task. Completed
   and superseded material moves to `archive/` subdirectories, indexed separately in `ARCHIVE-MAP.md`
-  so the main map stays small.
+  so the main map stays small. One level up, `PROJECTS-MAP.md` lists every project and where it
+  lives, so an agent knows which KB it needs before opening one.
 
 The loading tiers, concretely:
 
 | Tier | Files | When |
 |------|-------|------|
+| **Before any project** | `PROJECTS-MAP.md` (top level of the KB directory) | Work out which project is meant |
 | **1 -- always** | `00-project-brief.md` | Orient any conversation (vision, goals, current phase) |
 | **2 -- working sessions** | `02-status.md`, `03-decisions.md`, `04-backlog.md` | Active work, implementation decisions, planning |
 | **On demand** | `plans/`, `reference/`, `output/`, ... | Only when the conversation is about that specific topic |
@@ -42,12 +44,12 @@ The loading tiers, concretely:
 
 ## Using it
 
-1. **Copy** `project-template/` to a sibling directory named after your project.
-2. **Do not** copy `README.md`, `README.html`, or the zip into the new project -- those document the
-   template itself. A project's `00-project-brief.md` is its README; `DOCUMENT-MAP.md` is its entry
-   point. (See `project-template/README.md` for the full agent protocol.)
-3. **Tell your agent** where KB directories live so it can discover, copy, and fill them in. The
-   template README has copy-paste instructions for Claude Code, claude.ai, Cowork, and other agents.
+1. **Place** `project-template/` in the directory where your project KBs will live.
+2. **Tell your agent** where that directory is. The template README has copy-paste instructions for
+   Claude Code, claude.ai, Cowork, and other agents.
+3. **Create the projects map** by pasting the one-time prompt from the template README.
+4. **Start a project** by asking your agent to create a KB for it. It copies only the project files:
+   `README.md` and `README.html` document the template itself and stay behind.
 
 ## Maintenance notes
 
@@ -57,14 +59,14 @@ The loading tiers, concretely:
   ```
   cd project-knowledgebase
   rm -f project-template.zip
-  zip -r project-template.zip project-template -x '*.zip' -x '*.DS_Store'
+  zip -r project-template.zip project-template -x '*.zip' -x '*.DS_Store' -x '*/.git*'
   ```
 
   Building from here makes the archive unpack to `project-template/`, matching the on-disk name.
 - **Empty directories are kept with `.gitkeep`.** The template's value is its predictable skeleton,
-  but git (and a zip built from a git checkout) won't preserve empty directories. Each empty dir
-  carries an empty `.gitkeep` so the skeleton survives both git and extraction. They are harmless
-  placeholders; delete them once a directory has real content if you like.
+  but git won't preserve empty directories, so each one carries an empty `.gitkeep`. They are
+  harmless placeholders; delete them once a directory has real content if you like. The zip leaves
+  them out, because it stores empty directories itself.
 
 ## License
 

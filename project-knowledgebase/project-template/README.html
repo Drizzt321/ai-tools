@@ -1,330 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Knowledge Base Template</title>
 <style>
   :root {
-    --bg: #fafafa;
-    --fg: #1a1a1a;
-    --muted: #666;
-    --accent: #2563eb;
-    --accent-light: #dbeafe;
-    --border: #e5e7eb;
-    --code-bg: #f3f4f6;
-    --card-bg: #fff;
-    --step-bg: #eff6ff;
-    --tier1: #059669;
-    --tier1-bg: #ecfdf5;
-    --tier2: #d97706;
-    --tier2-bg: #fffbeb;
-    --tier3: #7c3aed;
-    --tier3-bg: #f5f3ff;
+    color-scheme: light;
+    --ground: #faf8f4;
+    --raised: #f1ede5;
+    --text: #2a2723;
+    --muted: #675f55;
+    --rule: #dcd5c8;
+    --accent: #8a4518;
+    --weight: 400;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111;
-      --fg: #e5e5e5;
-      --muted: #999;
-      --accent: #60a5fa;
-      --accent-light: #1e3a5f;
-      --border: #333;
-      --code-bg: #1e1e1e;
-      --card-bg: #1a1a1a;
-      --step-bg: #172033;
-      --tier1: #34d399;
-      --tier1-bg: #0d2818;
-      --tier2: #fbbf24;
-      --tier2-bg: #2d1f04;
-      --tier3: #a78bfa;
-      --tier3-bg: #1e1533;
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #1d1b18;
+      --raised: #292621;
+      --text: #e6e0d6;
+      --muted: #aba294;
+      --rule: #423d35;
+      --accent: #e5a273;
+      --weight: 430;
     }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #1d1b18;
+    --raised: #292621;
+    --text: #e6e0d6;
+    --muted: #aba294;
+    --rule: #423d35;
+    --accent: #e5a273;
+    --weight: 430;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1.5rem; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--fg);
-    line-height: 1.7;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-  }
-  h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.02em;
-  }
-  .subtitle {
-    color: var(--muted);
-    font-size: 1.1rem;
-    margin-bottom: 2.5rem;
-  }
-  h2 {
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--border);
-  }
-  h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-top: 1.8rem;
-    margin-bottom: 0.6rem;
-  }
-  p { margin-bottom: 1rem; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-
-  code {
-    font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
-    font-size: 0.88em;
-    background: var(--code-bg);
-    padding: 0.15em 0.4em;
-    border-radius: 4px;
-  }
-  pre {
-    background: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    margin-bottom: 1.25rem;
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-  pre code {
-    background: none;
-    padding: 0;
-    border-radius: 0;
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: var(--weight) 1.0625rem/1.58 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
-  .step-card {
-    background: var(--step-bg);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .step-card h3 {
-    margin-top: 0;
-    color: var(--accent);
-    font-size: 1.15rem;
-  }
-  .step-number {
-    display: inline-flex;
-    align-items: center;
+  .layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 46rem);
+    gap: 3.5rem;
     justify-content: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 50%;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-right: 0.5rem;
-    vertical-align: middle;
+    padding: 2.5rem 1.5rem 5rem;
   }
-
-  .agent-option {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 0.75rem;
+  nav {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    font-size: 0.94rem;
+    line-height: 1.4;
   }
-  .agent-option strong { color: var(--accent); }
+  nav h2 { margin: 0 0 0.75rem; font-size: 0.94rem; color: var(--muted); }
+  nav ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+  nav li { margin: 0.55rem 0; }
+  nav a { color: var(--text); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
 
-  .tier-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.15em 0.6em;
-    border-radius: 999px;
-    vertical-align: middle;
-    margin-left: 0.4rem;
-  }
-  .tier-1 { background: var(--tier1-bg); color: var(--tier1); }
-  .tier-2 { background: var(--tier2-bg); color: var(--tier2); }
-  .tier-topic { background: var(--tier3-bg); color: var(--tier3); }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+  h1 { margin: 0 0 1rem; font-size: 2.1rem; }
+  main h2 { margin: 3.25rem 0 1rem; font-size: 1.5rem; }
+  main h3 { margin: 2.25rem 0 0.6rem; font-size: 1.17rem; }
+  p, ul, ol { margin: 0 0 1.05rem; }
+  ul, ol { padding-left: 1.5rem; }
+  li { margin: 0.4rem 0; }
+  li > ul, li > ol { margin: 0.4rem 0; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 
-  .dir-tree {
-    background: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1.25rem;
-    font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+  code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+  code { font-size: 0.88em; background: var(--raised); border-radius: 3px; padding: 0.1em 0.3em; overflow-wrap: anywhere; }
+  pre { margin: 0 0 1.3rem; padding: 0.95rem 1.1rem; background: var(--raised); border-radius: 5px; overflow-x: auto; line-height: 1.5; }
+  pre code { padding: 0; background: none; font-size: 0.86rem; overflow-wrap: normal; }
+
+  blockquote { margin: 0 0 1.3rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--accent); background: var(--raised); }
+  blockquote p:last-child { margin-bottom: 0; }
+  blockquote code { background: var(--ground); }
+
+  .paste { margin-bottom: 1.3rem; }
+  .paste pre { margin: 0; }
+  button {
+    font: inherit;
     font-size: 0.88rem;
-    line-height: 1.8;
+    color: var(--text);
+    background: var(--ground);
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
   }
-  .dir-tree .label {
-    color: var(--muted);
-    font-style: italic;
-  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copy { display: block; margin: 0 0 0.4rem auto; }
+  [hidden] { display: none; }
 
-  .file-role {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
+  @media (max-width: 62rem) {
+    .layout { grid-template-columns: minmax(0, 46rem); gap: 2rem; padding-top: 1.5rem; }
+    nav { position: static; max-height: none; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
   }
-  .file-role h3 {
-    margin-top: 0;
-    font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
-    font-size: 1rem;
-  }
-  .file-role p:last-child { margin-bottom: 0; }
-
-  .principle {
-    margin-bottom: 1rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--accent);
-  }
-  .principle strong { display: block; margin-bottom: 0.25rem; }
-
-  .callout {
-    background: var(--tier1-bg);
-    border-left: 4px solid var(--tier1);
-    border-radius: 0 8px 8px 0;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-
-  hr {
-    border: none;
-    border-top: 2px solid var(--border);
-    margin: 2.5rem 0;
-  }
-
-  .copy-hint {
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: -0.75rem;
-    margin-bottom: 1.25rem;
+  @media print {
+    nav, button { display: none; }
+    .layout { display: block; padding: 0; }
+    pre { white-space: pre-wrap; }
   }
 </style>
 </head>
 <body>
-
-<h1>Project Knowledge Base Template</h1>
-<p class="subtitle">A structured directory template for maintaining durable project knowledge that AI agents (and humans) can navigate efficiently. Works with Claude Code, claude.ai, Claude Desktop, and any agent that reads files.</p>
-
-<h2>The Problem This Solves</h2>
+  <div class="layout">
+    <nav aria-label="Contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#the-problem-this-solves">The Problem This Solves</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#alternative-setup-google-drive-or-similar">Alternative Setup: Google Drive or Similar</a></li>
+        <li><a href="#core-idea-tiered-loading">Core Idea: Tiered Loading</a></li>
+        <li><a href="#directory-structure">Directory Structure</a></li>
+        <li><a href="#file-roles">File Roles</a></li>
+        <li><a href="#how-agents-should-use-this">How Agents Should Use This</a></li>
+        <li><a href="#design-principles">Design Principles</a></li>
+        <li><a href="#optional-extensions">Optional Extensions</a></li>
+      </ul>
+      <button type="button" id="theme" hidden>Dark mode</button>
+    </nav>
+    <main>
+<h1 id="project-knowledge-base-template">Project Knowledge Base Template</h1>
+<p>A structured directory template for maintaining durable project knowledge that AI agents (and humans) can navigate efficiently. Designed for use with AI coding assistants like Claude Code, but works with any agent that reads files.</p>
+<h2 id="the-problem-this-solves">The Problem This Solves</h2>
 <p>AI agents lose context between conversations. Every new session starts cold. Project knowledge scattered across chat logs, docs, and memory is expensive to re-discover and easy to get wrong.</p>
-<p>This template gives each project a small, predictable set of files that an agent can load selectively based on what kind of work is happening &mdash; without dumping everything into context at once.</p>
-
+<p>This template gives each project a small, predictable set of files that an agent can load selectively based on what kind of work is happening — without dumping everything into context at once.</p>
 <h2 id="setup">Setup</h2>
 <p>These steps assume an agent that can read and write a folder on your computer, such as Claude Code or Cowork. If you work in claude.ai in a browser, where the agent has no access to your local files, use <a href="#alternative-setup-google-drive-or-similar">Alternative Setup: Google Drive or Similar</a> instead.</p>
-
-<div class="step-card">
-  <h3><span class="step-number">1</span> Place the Template</h3>
-  <p>Put this <code>project-template</code> directory inside the parent directory where you want your project knowledge base to live. For example:</p>
-  <pre><code>C:\Users\you\Documents\KnowledgeBase\project-template\      (Windows)
+<h3 id="1-place-the-template">1. Place the Template</h3>
+<p>Put this <code>project-template</code> directory inside the parent directory where you want your project knowledge base to live. For example:</p>
+<pre><code>C:\Users\you\Documents\KnowledgeBase\project-template\      (Windows)
 /home/you/KnowledgeBase/project-template/                    (Linux)
-~/KnowledgeBase/project-template/                            (macOS)</code></pre>
-  <p>The template stays here as a reference. When you (or your agent) start a new project, the agent copies the template directory, renames it, and fills in the files from your conversation.</p>
-</div>
+~/KnowledgeBase/project-template/                            (macOS)
+</code></pre>
+<p>If you can, choose a path without spaces. It makes the Claude Code setup in step 3 simpler.</p>
+<p>The template stays here as a reference. When you (or your agent) start a new project, the agent creates a new directory beside it, copies in the project files (not the template's own README), and fills them in from your conversation. The steps are in <a href="#creating-a-new-project-kb">Creating a New Project KB</a>.</p>
+<h3 id="2-configure-your-agent">2. Configure Your Agent</h3>
+<p>Your agent needs to know where KB directories live and how to use them. Add the following to your agent's persistent instructions, replacing <code>YOUR_KB_PATH</code> with your actual path (keep the ticks):</p>
+<div class="paste"><button type="button" class="copy" hidden>Copy</button><pre><code>My project knowledge base is stored at `YOUR_KB_PATH`.
+Each subdirectory is a project KB, except `project-template`, which is
+the blank template. To create a new project KB, follow &quot;Creating a New
+Project KB&quot; in project-template/README.md.
 
-<div class="step-card">
-  <h3 id="configure-your-agent"><span class="step-number">2</span> Configure Your Agent</h3>
-  <p>Your agent needs to know where your knowledge base directories live and how to use them. Add the following to your agent's persistent instructions, replacing <code>&lt;YOUR_KB_PATH&gt;</code> with your actual path:</p>
-  <pre><code>My project knowledge base is stored at &lt;YOUR_KB_PATH&gt;.
-Each subdirectory is a project KB. The `project-template` directory
-contains the blank template &mdash; copy it to create a new project KB.
-To understand any project, start with its DOCUMENT-MAP.md &mdash; it indexes
-all files and describes when to load each one.</code></pre>
-  <p class="copy-hint">Copy this text block and paste it into your agent's instructions.</p>
+At the start of every conversation, read PROJECTS-MAP.md at the top
+level of the knowledge base directory, unless it is already loaded. It
+lists every project and where it lives; use it to work out which project
+I mean. If it is missing, offer to create it. Update it when a project
+is added, renamed, moved, or retired.
 
-  <p>For example, a Windows user with their knowledge base in their Documents folder would use:</p>
-  <pre><code>My project knowledge base is stored at C:\Users\jane\Documents\KnowledgeBase.
-Each subdirectory is a project KB. The `project-template` directory
-contains the blank template &mdash; copy it to create a new project KB.
-To understand any project, start with its DOCUMENT-MAP.md &mdash; it indexes
-all files and describes when to load each one.</code></pre>
-
-  <h3>Where to add this, by platform:</h3>
-
-  <div class="agent-option">
-    <strong>claude.ai / Claude Desktop / Claude Mobile</strong><br>
-    Add it to your <strong>Profile Instructions</strong>: click your initials &rarr; Settings &rarr; "Instructions for Claude." This applies to all conversations. Alternatively, add it to a specific Project's instructions if you only want it scoped to one project.<br>
-    <small>See: <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Personalization guide</a> &middot; <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Projects guide</a></small>
-  </div>
-
-  <div class="agent-option">
-    <strong>Claude Code</strong><br>
-    Add it to your <code>~/.claude/CLAUDE.md</code> file (user-level instructions, loaded every session).<br>
-    <small>See: <a href="https://docs.anthropic.com/en/docs/claude-code/memory">CLAUDE.md documentation</a></small>
-  </div>
-
-  <div class="agent-option">
-    <strong>Other agents</strong><br>
-    Consult your agent's documentation for how to add persistent system-level instructions.
-  </div>
-
-  <div class="callout">That's it. Your agent can discover the template, copy it for new projects, and fill in the files based on your conversations.</div>
-</div>
-
-<div class="step-card" style="border-color: var(--tier3); background: var(--tier3-bg);">
-  <h3 style="color: var(--tier3);">Bonus: Use KB Directories as Claude Projects</h3>
-  <p>Each project KB directory can also serve as a <strong>Claude Project</strong> &mdash; either as a chat project on claude.ai/Claude Desktop, or as a Cowork project. Since each directory is a self-contained workspace with its own files and context, it maps naturally to Claude's project model:</p>
-
-  <div class="agent-option">
-    <strong>Chat Projects (claude.ai / Claude Desktop)</strong><br>
-    Create a project and upload the KB directory's files to the project knowledge base, or add <code>00-project-brief.md</code> as project instructions.<br>
-    <small>See: <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Projects guide</a></small>
-  </div>
-
-  <div class="agent-option">
-    <strong>Cowork Projects (Claude Desktop)</strong><br>
-    Cowork can create projects directly from local folders on your computer. Point it at a KB directory and it becomes a Cowork project with its own instructions, context, and memory.<br>
-    <small>See: <a href="https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork">Organize tasks with projects in Cowork</a> &middot; <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Getting started with Cowork</a></small>
-  </div>
-</div>
-
+To understand any project, start with its DOCUMENT-MAP.md, which indexes
+all files and describes when to load each one.
+</code></pre></div>
+<p>For example, a Windows user with their knowledge base in their Documents folder would start the block with:</p>
+<pre><code>My project knowledge base is stored at `C:\Users\jane\Documents\KnowledgeBase`.
+</code></pre>
+<p>Where you add this depends on your agent:</p>
+<ul>
+<li><strong>Claude Code:</strong> Add it to your <code>~/.claude/CLAUDE.md</code> (user-level instructions, loaded every session). See <a href="https://docs.anthropic.com/en/docs/claude-code/memory">Anthropic's CLAUDE.md documentation</a> for details on file placement and scoping.</li>
+<li><strong>claude.ai / Claude Desktop / Claude Mobile:</strong> Add it to your <strong>Profile Instructions</strong> (click your initials → Settings → &quot;Instructions for Claude&quot;). This applies to all conversations. Alternatively, add it to a specific <strong>Project's instructions</strong> if you only want it scoped to that project. See <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Anthropic's personalization guide</a> and <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Projects guide</a> for details.</li>
+<li><strong>Other agents:</strong> Consult your agent's documentation for how to add persistent system-level instructions.</li>
+</ul>
+<h3 id="3-create-the-projects-map">3. Create the Projects Map</h3>
+<p>Once the instructions are saved, start a new conversation and paste this once, replacing <code>YOUR_KB_PATH</code> with your actual path (keep the ticks):</p>
+<div class="paste"><button type="button" class="copy" hidden>Copy</button><pre><code>Set up my project knowledge base at `YOUR_KB_PATH`. Read
+project-template/README.md there, then create PROJECTS-MAP.md at the
+top level of that directory, using the format in that README.
+If project KBs already exist there, fill in a row for each from its
+00-project-brief.md. Ask me what else I call each project and where its
+related files live, and show me the rows before you write the file.
+If there are none yet, create the map with an empty table.
+If you are Claude Code, then offer to add the import line for that file
+to my ~/.claude/CLAUDE.md: `@` followed by its full path, outside any
+code block and without ticks or quotes, with a backslash before each
+space, and with forward slashes on Windows.
+</code></pre></div>
+<p><strong>Claude Code only:</strong> the map should load automatically in every session, through an import line in your <code>~/.claude/CLAUDE.md</code>. The prompt above has Claude Code offer to add it for you, which is the easiest way to get it right. To add it yourself once the map exists, put it on its own line, outside any code block:</p>
+<pre><code>@/home/you/KnowledgeBase/PROJECTS-MAP.md
+</code></pre>
+<p><strong>If the path contains spaces, put a backslash before each one:</strong></p>
+<pre><code>@/home/you/My\ Documents/KnowledgeBase/PROJECTS-MAP.md
+@C:/Users/jane/My\ Documents/KnowledgeBase/PROJECTS-MAP.md
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> do not put quotes or backticks around the path. Claude Code ignores the import if you do. On Windows, use forward slashes between folders, as above; the only backslashes are the ones before spaces.</p>
+</blockquote>
+<p>If you already use an earlier version of this template, replace your <code>project-template</code> directory and your instruction block with the current ones, then paste the same prompt.</p>
+<p>That's it. Your agent can now find your projects, create new ones, and fill in the files based on your conversations.</p>
+<h3 id="using-kb-directories-as-claude-projects">Using KB Directories as Claude Projects</h3>
+<p>Each project KB directory can also serve as a <strong>Claude Project</strong> — either as a chat project on claude.ai/Claude Desktop, or as a Cowork project. Since each directory is a self-contained workspace with its own files and context, it maps naturally to Claude's project model:</p>
+<ul>
+<li><strong>Chat Projects (claude.ai / Claude Desktop):</strong> Create a project and upload the KB directory's files to the project knowledge base, or add <code>00-project-brief.md</code> as project instructions. See the <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Projects guide</a>.</li>
+<li><strong>Cowork Projects (Claude Desktop):</strong> Cowork can create projects directly from local folders on your computer. Point it at a KB directory and it becomes a Cowork project with its own instructions, context, and memory. See <a href="https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork">Organize tasks with projects in Cowork</a> and <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Getting started with Cowork</a>.</li>
+</ul>
 <h2 id="alternative-setup-google-drive-or-similar">Alternative Setup: Google Drive or Similar</h2>
 <p>When the agent cannot reach a folder on your computer, the knowledge base can live in Google Drive, and the agent reaches it through the Google Drive connector. This is the setup for claude.ai in a browser. The directory structure, the loading tiers, and the file roles are the same as everywhere else in this document. What changes is how files are found, how they are updated, and what format deliverables take.</p>
 <p>The KB documents stay plain Markdown in Drive. That keeps them readable by any tool, and it means the same Drive folder can also be synced to a computer and used by a local agent with the instructions in <a href="#setup">Setup</a>.</p>
-
-<div class="callout">This section is written for Google Drive. The approach very likely carries over to other cloud storage that has a Claude connector, but working out the details for your service is up to you. The one hard requirement is a connector that can create, rename, and trash files; a read-only connector cannot hold a knowledge base. Replace the connection steps with your service's own, and the Google file types for deliverables with your service's native formats.</div>
-
-<div class="step-card">
-  <h3><span class="step-number">1</span> Put the Template in Drive</h3>
-  <p>Create a folder in Google Drive to hold your knowledge base (for example <code>KnowledgeBase</code>) and upload this <code>project-template</code> folder into it. If you have the template as a zip, unpack it first and upload the folder: Drive stores a zip as a single file and does not unpack it. After the upload, check that the files are still <code>.md</code> files and were not converted to Google Docs.</p>
-  <p>Use the Google account that should own this knowledge, either a personal account or your company's Google Workspace account. The agent signs in as that account and can reach only the files it can open.</p>
-</div>
-
-<div class="step-card">
-  <h3><span class="step-number">2</span> Connect Google Drive</h3>
-  <ol>
-    <li>In claude.ai, go to <strong>Customize &gt; Connectors</strong>, find <strong>Google Drive</strong>, and select <strong>Connect</strong>.</li>
-    <li>Sign in to the Google account that holds the KB folder and grant the requested permissions. A company account signs in the way it normally does, including through company single sign-on.</li>
-    <li>In each conversation that uses a knowledge base, select <strong>+</strong> in the message box, select <strong>Connectors</strong>, and turn <strong>Google Drive</strong> on. The connection is made once; the toggle is per conversation.</li>
-  </ol>
-  <p>On Team and Enterprise plans, Google Drive does not appear in the connector list until an Owner adds it for the organization. Each member then connects their own Google account.<br>
-  <small>See: <a href="https://claude.com/docs/connectors/google/drive">Google Drive connector guide</a> &middot; <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Use Google Workspace connectors</a></small></p>
-</div>
-
-<div class="step-card">
-  <h3><span class="step-number">3</span> Configure Your Agent</h3>
-  <p>Add the following to your <strong>Profile Instructions</strong>, or to a <strong>Project's instructions</strong> to scope it to one project, replacing <code>&lt;YOUR_KB_FOLDER&gt;</code> with the name of your folder (for example <code>KnowledgeBase</code>). Use it in place of the block in <a href="#configure-your-agent">Setup</a>, not in addition to it. The agent reads these instructions in every conversation but does not reload this README, so the block carries the working rules in full.</p>
-  <pre><code>My project knowledge base is stored in Google Drive, in the folder
-"&lt;YOUR_KB_FOLDER&gt;". Reach it with the Google Drive connector. If more
+<p>This section is written for Google Drive. The approach very likely carries over to other cloud storage that has a Claude connector, but working out the details for your service is up to you. The one hard requirement is a connector that can create, rename, and trash files; a read-only connector cannot hold a knowledge base. Replace the connection steps with your service's own, and the Google file types for deliverables with your service's native formats.</p>
+<h3 id="1-put-the-template-in-drive">1. Put the Template in Drive</h3>
+<p>Create a folder in Google Drive to hold your knowledge base (for example <code>KnowledgeBase</code>) and upload this <code>project-template</code> folder into it. If you have the template as a zip, unpack it first and upload the folder: Drive stores a zip as a single file and does not unpack it. After the upload, check that the files are still <code>.md</code> files and were not converted to Google Docs.</p>
+<p>Use the Google account that should own this knowledge, either a personal account or your company's Google Workspace account. The agent signs in as that account and can reach only the files it can open.</p>
+<h3 id="2-connect-google-drive">2. Connect Google Drive</h3>
+<ol>
+<li>In claude.ai, go to <strong>Customize &gt; Connectors</strong>, find <strong>Google Drive</strong>, and select <strong>Connect</strong>.</li>
+<li>Sign in to the Google account that holds the KB folder and grant the requested permissions. A company account signs in the way it normally does, including through company single sign-on.</li>
+<li>In each conversation that uses a knowledge base, select <strong>+</strong> in the message box, select <strong>Connectors</strong>, and turn <strong>Google Drive</strong> on. The connection is made once; the toggle is per conversation.</li>
+</ol>
+<p>On Team and Enterprise plans, Google Drive does not appear in the connector list until an Owner adds it for the organization. Each member then connects their own Google account. See Anthropic's <a href="https://claude.com/docs/connectors/google/drive">Google Drive connector guide</a> and <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Use Google Workspace connectors</a> for details.</p>
+<h3 id="3-configure-your-agent">3. Configure Your Agent</h3>
+<p>Add the following to your <strong>Profile Instructions</strong>, or to a <strong>Project's instructions</strong> to scope it to one project, replacing <code>YOUR_KB_FOLDER</code> with the name of your folder, for example <code>KnowledgeBase</code> (keep the ticks). Use it in place of the block in <a href="#2-configure-your-agent">Setup</a>, not in addition to it. The agent reads these instructions in every conversation but does not reload this README, so the block carries the working rules in full.</p>
+<div class="paste"><button type="button" class="copy" hidden>Copy</button><pre><code>My project knowledge base is stored in Google Drive, in the folder
+`YOUR_KB_FOLDER`. Reach it with the Google Drive connector. If more
 than one folder has that name, ask me which one. Each sub-folder is one
-project's KB. The `project-template` folder contains the blank template;
-its README.md explains how to create a new project KB from it.
+project's KB, except `project-template`, which is the blank template. To
+create a new project KB, follow &quot;Creating a New Project KB&quot; in
+project-template/README.md.
+
+Before doing anything that involves one of my projects, read
+PROJECTS-MAP.md at the top level of the knowledge base folder. It lists
+every project and where it lives; use it to work out which project I
+mean. If it is missing, offer to create it. Update it when a project is
+added, renamed, moved, or retired.
+
 To understand any project, start with its DOCUMENT-MAP.md, which indexes
 all files and describes when to load each one.
 
-If the Google Drive connector is not available in this conversation,
-tell me and stop. Do not work from memory or create local files instead.
+If a request involves one of my projects and the Google Drive connector
+is not available in this conversation, tell me and stop. Do not work
+from memory or create local files instead. Anything that does not
+involve a project does not need the connector.
 
 FINDING AND NAMING FILES
 - Refer to KB files by name and path (for example `plans/api-design.md`),
@@ -365,221 +283,229 @@ unless I ask for another format: a Google Doc for a written document, a
 Google Sheet for tabular data, Google Slides for a presentation. Change
 an existing Google file in place so its link stays the same. If you
 cannot edit it in place, tell me instead of creating a second copy.
-The KB documents themselves (the top-level files, `plans/`, `reference/`,
-`ongoing/`, `journal/`, `scratch/`) stay Markdown.</code></pre>
-  <p class="copy-hint">Copy this text block and paste it into your agent's instructions.</p>
-</div>
-
-<h3>Why Updates Work This Way</h3>
+`PROJECTS-MAP.md` and the KB documents (the top-level files, `plans/`,
+`reference/`, `ongoing/`, `journal/`, `scratch/`) stay Markdown.
+</code></pre></div>
+<h3 id="4-create-the-projects-map">4. Create the Projects Map</h3>
+<p>Start a new conversation, turn the Google Drive connector on, and paste this once, replacing <code>YOUR_KB_FOLDER</code> with the name of your folder (keep the ticks):</p>
+<div class="paste"><button type="button" class="copy" hidden>Copy</button><pre><code>Set up my project knowledge base in the Google Drive folder
+`YOUR_KB_FOLDER`. Read project-template/README.md there, then create
+PROJECTS-MAP.md at the top level of that folder, using the format in
+that README.
+If project KBs already exist there, fill in a row for each from its
+00-project-brief.md. Ask me what else I call each project and where its
+related files live, and show me the rows before you write the file.
+If there are none yet, create the map with an empty table.
+</code></pre></div>
+<h3 id="why-updates-work-this-way">Why Updates Work This Way</h3>
 <p>The Drive connector can create, rename, move, and trash a file, but it cannot change the content of a file that already exists. An edit to a Markdown document is therefore a replacement, and the procedure in the block is ordered so that there is never a moment without a complete copy: the new version is written and read back before the old one is touched.</p>
 <ul>
-  <li><strong>Links to KB documents do not survive an update.</strong> The replacement is a new file with a new ID. This is why the block says to refer to files by name and path, which is also how <code>DOCUMENT-MAP.md</code> already refers to them.</li>
-  <li><strong>Names are not unique in Drive.</strong> Two files called <code>02-status.md</code>, or <code>02-status.md</code> and <code>02-Status.md</code>, can sit in the same folder, and an agent that finds two cannot tell which is live. The case-insensitive check before every create and rename is what prevents it.</li>
-  <li><strong>Old versions go to Drive's trash.</strong> You can restore them from there until Drive deletes them, 30 days after they were trashed. The agent cannot restore a trashed file itself, which is the reason it checks the new version first.</li>
-  <li><strong>Each update asks for approval three times by default</strong>, once each for the create, the trash, and the rename. Under <strong>Customize &gt; Connectors &gt; Google Drive &gt; Tool permissions</strong>, each tool can be set to <strong>Always allow</strong>, <strong>Needs approval</strong>, or <strong>Blocked</strong>. Allowing create and rename while leaving trash on <strong>Needs approval</strong> cuts this to one prompt per update, at the step that matters. On Team and Enterprise plans, Owners decide whether members may skip approvals.</li>
-  <li><strong>One conversation at a time per file.</strong> Two conversations that update the same document replace each other's work, because each writes back the whole file it read.</li>
+<li><strong>Links to KB documents do not survive an update.</strong> The replacement is a new file with a new ID. This is why the block says to refer to files by name and path, which is also how <code>DOCUMENT-MAP.md</code> already refers to them.</li>
+<li><strong>Names are not unique in Drive.</strong> Two files called <code>02-status.md</code>, or <code>02-status.md</code> and <code>02-Status.md</code>, can sit in the same folder, and an agent that finds two cannot tell which is live. The case-insensitive check before every create and rename is what prevents it.</li>
+<li><strong>Old versions go to Drive's trash.</strong> You can restore them from there until Drive deletes them, 30 days after they were trashed. The agent cannot restore a trashed file itself, which is the reason it checks the new version first.</li>
+<li><strong>Each update asks for approval three times by default</strong>, once each for the create, the trash, and the rename. Under <strong>Customize &gt; Connectors &gt; Google Drive &gt; Tool permissions</strong>, each tool can be set to <strong>Always allow</strong>, <strong>Needs approval</strong>, or <strong>Blocked</strong>. Allowing create and rename while leaving trash on <strong>Needs approval</strong> cuts this to one prompt per update, at the step that matters. On Team and Enterprise plans, Owners decide whether members may skip approvals.</li>
+<li><strong>One conversation at a time per file.</strong> Two conversations that update the same document replace each other's work, because each writes back the whole file it read. This matters most for <code>PROJECTS-MAP.md</code>, which every project shares.</li>
 </ul>
-
-<h3>Deliverables as Google Files</h3>
+<h3 id="deliverables-as-google-files">Deliverables as Google Files</h3>
 <p>Finished deliverables in <code>output/</code> default to native Google Docs, Sheets, and Slides, because the people you share them with can open, comment on, and edit them directly in Drive. Unlike the Markdown documents, a native Google file can be changed in place and keeps its link. Editing an existing Google file from the chat is a separate capability from the Drive connector and may not be available in every conversation or plan; where it is not, Drive can still create the file but cannot change it afterward, and the block tells the agent to say so rather than leave you with two copies.</p>
 <p>The KB documents themselves are deliberately not Google Docs. Converting Markdown to a Doc and back tends to damage code blocks, tables, and formatting, and it would tie the knowledge base to one vendor's editor.</p>
-
-<hr>
-
-<h2>How It Works: Tiered Loading</h2>
-<p>Context windows are finite. The template is organized around a loading strategy so agents only read what's relevant:</p>
-
+<hr />
+<h2 id="core-idea-tiered-loading">Core Idea: Tiered Loading</h2>
+<p>Context windows are finite. The template is organized around a loading strategy:</p>
 <ul>
-  <li><strong>Tier 1 <span class="tier-badge tier-1">Always Load</span></strong> &mdash; <code>00-project-brief.md</code> &mdash; enough to orient any conversation in under 500 words.</li>
-  <li><strong>Tier 2 <span class="tier-badge tier-2">Working Sessions</span></strong> &mdash; <code>02-status.md</code>, <code>03-decisions.md</code>, <code>04-backlog.md</code> &mdash; progressively deeper context pulled in when relevant.</li>
-  <li><strong>Topic-specific <span class="tier-badge tier-topic">On Demand</span></strong> &mdash; <code>plans/</code>, <code>reference/</code> &mdash; detailed docs pulled in only when working on that specific area.</li>
+<li><strong>Before any project:</strong> <code>PROJECTS-MAP.md</code>, at the top level of the knowledge base. It says which projects exist and where each one lives.</li>
+<li><strong>Tier 1 (always load):</strong> <code>00-project-brief.md</code> — enough to orient any conversation in under 500 words.</li>
+<li><strong>Tier 2 (load for working sessions):</strong> <code>02-status.md</code>, <code>03-decisions.md</code>, <code>04-backlog.md</code> — progressively deeper context pulled in when relevant.</li>
+<li><strong>Topic-specific (load on demand):</strong> <code>plans/</code>, <code>reference/</code> — detailed docs pulled in only when working on that specific area.</li>
 </ul>
+<p>An agent starting a new conversation uses the projects map to find the right project, then reads its brief. If the conversation turns to active implementation, it pulls in status and decisions. If it needs the specifics of a particular subsystem, it reads the relevant plan or reference doc. The <code>DOCUMENT-MAP.md</code> file tells it what exists and when to load each document.</p>
+<p>This means a quick question costs ~500 tokens of context, plus the projects map. A deep implementation session might load 3-5 documents. Nothing loads everything.</p>
+<h2 id="directory-structure">Directory Structure</h2>
+<p>The knowledge base as a whole:</p>
+<pre><code>KnowledgeBase/
+  PROJECTS-MAP.md        - Every project and where it lives (read first)
+  project-template/      - The blank template
+  your-project/          - One directory per project
+  another-project/
+</code></pre>
+<p>Each project:</p>
+<pre><code>your-project/
+  00-project-brief.md    — Vision, goals, architecture, current phase (Tier 1)
+  02-status.md           — Phase status, tasks, what's next (Tier 2A)
+  03-decisions.md        — Key decisions with rationale (Tier 2B)
+  04-backlog.md          — Ideas, links, future exploration (Tier 2C)
+  DOCUMENT-MAP.md        — File index and loading guide (live material only)
+  ARCHIVE-MAP.md         — Index of archived material (load only for history)
+  plans/                 — Actionable execution plans (per-topic)
+    archive/             — Completed/superseded plans (any directory may have one)
+  reference/             — Full-detail research, deep dives, technical reference
+  output/                — Finished or near-finished deliverables
+    documents/           — Reports, memos, proposals, written deliverables
+    diagrams/            — Flowcharts, org charts, architecture visuals
+    images/              — Generated images, screenshots, visual assets
+    data/                — Spreadsheets, CSVs, analysis results, exports
+  ongoing/               — Operational runbooks, living process docs
+  journal/               — Historical archives, session logs
+  scratch/               — Working artifacts that haven't graduated yet
+</code></pre>
+<h2 id="file-roles">File Roles</h2>
+<h3 id="projects-mapmd-top-level-of-the-knowledge-base">PROJECTS-MAP.md (Top Level of the Knowledge Base)</h3>
+<p>The list of every project and where it lives. It sits beside the project directories, not inside one, and it is how an agent works out which project you mean. Start it from this:</p>
+<div class="paste"><button type="button" class="copy" hidden>Copy</button><pre><code># Projects Map
 
-<p>An agent starting a new conversation reads the brief. If the conversation turns to active implementation, it pulls in status and decisions. If it needs the specifics of a particular subsystem, it reads the relevant plan or reference doc. The <code>DOCUMENT-MAP.md</code> file tells it what exists and when to load each document.</p>
-<p>This means a quick question costs ~500 tokens of context. A deep implementation session might load 3&ndash;5 documents. Nothing loads everything.</p>
+Every project in this knowledge base and where it lives.
 
-<h2>Directory Structure</h2>
+| Project | Also called | KB directory | Related locations | What it is |
+|---------|-------------|--------------|-------------------|------------|
 
-<div class="dir-tree">
-  your-project/<br>
-  &nbsp;&nbsp;00-project-brief.md &nbsp;&nbsp;&nbsp;<span class="label">&mdash; Vision, goals, architecture, current phase (Tier 1)</span><br>
-  &nbsp;&nbsp;02-status.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Phase status, tasks, what's next (Tier 2A)</span><br>
-  &nbsp;&nbsp;03-decisions.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Key decisions with rationale (Tier 2B)</span><br>
-  &nbsp;&nbsp;04-backlog.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Ideas, links, future exploration (Tier 2C)</span><br>
-  &nbsp;&nbsp;DOCUMENT-MAP.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; File index and loading guide (live material only)</span><br>
-  &nbsp;&nbsp;ARCHIVE-MAP.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Index of archived material (load only for history)</span><br>
-  &nbsp;&nbsp;plans/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Actionable execution plans (per-topic)</span><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;archive/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Completed/superseded plans (any directory may have one)</span><br>
-  &nbsp;&nbsp;reference/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Full-detail research, deep dives, technical reference</span><br>
-  &nbsp;&nbsp;output/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Finished or near-finished deliverables</span><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;documents/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Reports, memos, proposals, written deliverables</span><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;diagrams/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Flowcharts, org charts, architecture visuals</span><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;images/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Generated images, screenshots, visual assets</span><br>
-  &nbsp;&nbsp;&nbsp;&nbsp;data/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Spreadsheets, CSVs, analysis results, exports</span><br>
-  &nbsp;&nbsp;ongoing/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Operational runbooks, living process docs</span><br>
-  &nbsp;&nbsp;journal/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Historical archives, session logs</span><br>
-  &nbsp;&nbsp;scratch/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="label">&mdash; Working artifacts that haven't graduated yet</span>
-</div>
-
-<h2>File Roles</h2>
-
-<div class="file-role">
-  <h3>00-project-brief.md <span class="tier-badge tier-1">Tier 1</span></h3>
-  <p>The single document an agent reads to understand your project. Contains:</p>
-  <ul>
-    <li>What the project is and why it exists (vision)</li>
-    <li>Concrete goals</li>
-    <li>High-level architecture or approach</li>
-    <li>Current phase / immediate focus</li>
-    <li>Top decisions that shape everything</li>
-  </ul>
-  <p>Keep this concise &mdash; under 500 words is ideal. It should orient a cold-start conversation, not explain every detail.</p>
-</div>
-
-<div class="file-role">
-  <h3>02-status.md <span class="tier-badge tier-2">Tier 2A</span></h3>
-  <p>Where you are and what's next. Phase overview table, per-phase task lists, cross-cutting TODOs. Pull this in for any conversation involving active work.</p>
-  <p>Update this file as phases progress. When a phase completes, move the detailed history to <code>journal/</code> and keep only the summary here.</p>
-</div>
-
-<div class="file-role">
-  <h3>03-decisions.md <span class="tier-badge tier-2">Tier 2B</span></h3>
-  <p>Currently relevant decisions with enough rationale to be useful during implementation. Each entry captures what was decided, why, and what alternatives were considered.</p>
-  <p>Decisions age out. When a decision is no longer load-bearing (the thing it decided is done and stable), archive it or remove it. This file should reflect the active decision landscape, not a complete history.</p>
-</div>
-
-<div class="file-role">
-  <h3>04-backlog.md <span class="tier-badge tier-2">Tier 2C</span></h3>
-  <p>Low-friction landing zone for ideas, links, tools to evaluate, integration concepts, and half-formed thoughts. Pull this in during planning sessions, not during implementation. Things here are not commitments &mdash; they're possibilities.</p>
-</div>
-
-<div class="file-role">
-  <h3>DOCUMENT-MAP.md</h3>
-  <p>Central index of every file in the project. For each file: what it is, when to load it. This is what an agent reads to decide which documents are relevant to the current conversation.</p>
-  <p>Update this whenever you add or rename a file. It's the table of contents for the live knowledge base; archived material is indexed in <code>ARCHIVE-MAP.md</code> instead, so this map stays small.</p>
-</div>
-
-<div class="file-role">
-  <h3>ARCHIVE-MAP.md</h3>
-  <p>Index of everything archived: where each item was, where it is now, when and why it was archived, and what superseded it. Agents load it only when going back into the project's history, never as part of normal orientation. The table doubles as the undo list, which matters when the KB is not under version control.</p>
-</div>
-
-<div class="file-role">
-  <h3>Archiving</h3>
-  <p>Anything completed, superseded, or otherwise past &mdash; a finished plan, a review of merged work, scratch from a closed task &mdash; moves into an <code>archive/</code> subdirectory beside it: <code>plans/archive/</code>, <code>reviews/archive/</code>, <code>scratch/archive/</code>, and so on. Any directory may have one; create it when first needed. On each move, remove the file's row from <code>DOCUMENT-MAP.md</code>, add a row to <code>ARCHIVE-MAP.md</code>, and update every reference to the old path in the live files (search the KB for it). History can keep the old path (<code>journal/</code>, archived files, past entries in <code>02-status.md</code>), since <code>ARCHIVE-MAP.md</code> resolves it. Archive rather than delete: archived files cost nothing to keep, and they record why things are the way they are. Delete only what has no value as history, such as regenerable build output or checked-out copies of code.</p>
-</div>
-
-<div class="file-role">
-  <h3>plans/</h3>
-  <p>Actionable documents: implementation plans, design specs, feature breakdowns. Each plan is a self-contained document for a specific topic. An agent loads the plan relevant to the current work, not all plans.</p>
-  <p>Plans that are completed or superseded move to <code>plans/archive/</code> (see Archiving).</p>
-</div>
-
-<div class="file-role">
-  <h3>reference/</h3>
-  <p>The complete, detailed record: research findings, deep dives, landscape analyses, technical reference material, API documentation. Things you'd look up when you're "in the weeds" on a specific topic.</p>
-  <p>Reference documents are as complete and detailed as possible. This is the one place in the KB where length is a feature: the point of a reference is that nobody ever has to redo the research. Whenever research is done for a project, especially detailed research, the default is to write the full, completed output here <strong>first</strong>. Summaries, syntheses, and briefs derived from it are produced <strong>afterward</strong>, shaped to the current need, and they are not references, so they do not live here unless you're told otherwise. They go to <code>output/documents/</code> (a deliverable), <code>03-decisions.md</code> (a decision), <code>plans/</code> (a plan), or simply into the conversation.</p>
-</div>
-
-<div class="file-role">
-  <h3>ongoing/</h3>
-  <p>Operational runbooks and living process documents &mdash; things that describe how to do recurring operations, not one-time plans.</p>
-</div>
-
-<div class="file-role">
-  <h3>journal/</h3>
-  <p>Historical archives. When status updates, decision logs, or phase details get long, rotate the old content here, and add a row to <code>ARCHIVE-MAP.md</code>. Useful for understanding how the project evolved, but rarely loaded. (Whole files that are past go to an <code>archive/</code> subdirectory instead; <code>journal/</code> is for content rotated out of the living top-level files.)</p>
-</div>
-
-<div class="file-role">
-  <h3>output/</h3>
-  <p>Finished or near-finished deliverables &mdash; things the agent produced that you'll use, share, or submit. Organized into subdirectories by type:</p>
-  <ul>
-    <li><strong>documents/</strong> &mdash; Reports, memos, proposals, analyses, written deliverables. Summaries and syntheses distilled from <code>reference/</code> material belong here when they are deliverables. Project-specific outputs like reviews or reports can go here or in their own subdirectory under <code>output/</code> &mdash; whatever feels natural.</li>
-    <li><strong>diagrams/</strong> &mdash; Flowcharts, org charts, architecture visuals, process maps.</li>
-    <li><strong>images/</strong> &mdash; Generated images, screenshots, visual assets.</li>
-    <li><strong>data/</strong> &mdash; Spreadsheets, CSVs, analysis results, data exports.</li>
-  </ul>
-  <p>The subdirectories are suggestions &mdash; use what fits your project, ignore what doesn't, add new ones if needed.</p>
-</div>
-
-<div class="file-role">
-  <h3>scratch/</h3>
-  <p>Working artifacts: drafts, explorations, calculations, intermediate outputs. When something in scratch matures, graduate it to <code>plans/</code>, <code>reference/</code>, or <code>output/</code>. When it's no longer useful, delete it.</p>
-</div>
-
-<h2>How Agents Should Use This</h2>
+## Notes
+</code></pre></div>
+<ul>
+<li><strong>Also called:</strong> nicknames, abbreviations, and former names you might use in conversation.</li>
+<li><strong>Related locations:</strong> where the project's other files live, such as a code repository or a shared folder.</li>
+<li><strong>What it is:</strong> one line. For a retired project, start it with &quot;Retired.&quot;</li>
+<li><strong>Notes:</strong> boundaries between similar projects, and names that could mean more than one. If a name is ambiguous, the agent should ask.</li>
+</ul>
+<p>Keep it short, because it loads in every conversation. It says what each project is, never how it is going: status belongs in that project's <code>02-status.md</code>.</p>
+<h3 id="00-project-briefmd-tier-1-always-loaded">00-project-brief.md (Tier 1 — Always Loaded)</h3>
+<p>The single document an agent reads to understand your project. Contains:</p>
+<ul>
+<li>What the project is and why it exists (vision)</li>
+<li>Concrete goals</li>
+<li>High-level architecture or approach</li>
+<li>Current phase / immediate focus</li>
+<li>Top decisions that shape everything</li>
+</ul>
+<p>Keep this concise — under 500 words is ideal. It should orient a cold-start conversation, not explain every detail. Link to deeper docs for specifics.</p>
+<h3 id="02-statusmd-tier-2a-active-work">02-status.md (Tier 2A — Active Work)</h3>
+<p>Where you are and what's next. Phase overview table, per-phase task lists, cross-cutting TODOs. Pull this in for any conversation involving active work.</p>
+<p>Update this file as phases progress. When a phase completes, move the detailed history to <code>journal/</code> and keep only the summary here.</p>
+<h3 id="03-decisionsmd-tier-2b-implementation">03-decisions.md (Tier 2B — Implementation)</h3>
+<p>Currently relevant decisions with enough rationale to be useful during implementation. Each entry captures what was decided, why, and what alternatives were considered. Link to detailed analyses in <code>reference/</code> or <code>plans/</code> when they exist.</p>
+<p>Decisions age out. When a decision is no longer load-bearing (the thing it decided is done and stable), archive it or remove it. This file should reflect the active decision landscape, not a complete history.</p>
+<h3 id="04-backlogmd-tier-2c-planning">04-backlog.md (Tier 2C — Planning)</h3>
+<p>Low-friction landing zone for ideas, links, tools to evaluate, integration concepts, and half-formed thoughts. Pull this in during planning sessions, not during implementation. Things here are not commitments — they're possibilities.</p>
+<h3 id="document-mapmd">DOCUMENT-MAP.md</h3>
+<p>Central index of every file in the project. For each file: what it is, when to load it. This is what an agent reads to decide which documents are relevant to the current conversation.</p>
+<p>Update this whenever you add or rename a file. It's the table of contents for the live knowledge base; archived material is indexed in <code>ARCHIVE-MAP.md</code> instead, so this map stays small.</p>
+<h3 id="archive-mapmd">ARCHIVE-MAP.md</h3>
+<p>Index of everything archived: where each item was, where it is now, when and why it was archived, and what superseded it. Agents load it only when going back into the project's history, never as part of normal orientation. The table doubles as the undo list, which matters when the KB is not under version control.</p>
+<h3 id="archiving">Archiving</h3>
+<p>Anything completed, superseded, or otherwise past — a finished plan, a review of merged work, scratch from a closed task — moves into an <code>archive/</code> subdirectory beside it: <code>plans/archive/</code>, <code>reviews/archive/</code>, <code>scratch/archive/</code>, and so on. Any directory may have one; create it when first needed. On each move, remove the file's row from <code>DOCUMENT-MAP.md</code>, add a row to <code>ARCHIVE-MAP.md</code>, and update every reference to the old path in the live files (search the KB for it). History can keep the old path (<code>journal/</code>, archived files, past entries in <code>02-status.md</code>), since <code>ARCHIVE-MAP.md</code> resolves it. Archive rather than delete: archived files cost nothing to keep, and they record why things are the way they are. Delete only what has no value as history, such as regenerable build output or checked-out copies of code.</p>
+<h3 id="plans">plans/</h3>
+<p>Actionable documents: implementation plans, design specs, feature breakdowns. Each plan is a self-contained document for a specific topic. An agent loads the plan relevant to the current work, not all plans.</p>
+<p>Plans that are completed or superseded move to <code>plans/archive/</code> (see Archiving).</p>
+<h3 id="reference">reference/</h3>
+<p>The complete, detailed record: research findings, deep dives, landscape analyses, technical reference material, API documentation. Things you'd look up when you're &quot;in the weeds&quot; on a specific topic.</p>
+<p>Reference documents are as complete and detailed as possible. This is the one place in the KB where length is a feature: the point of a reference is that nobody ever has to redo the research. Whenever research is done for a project, especially detailed research, the default is to write the full, completed output here <strong>first</strong>. Summaries, syntheses, and briefs derived from it are produced <strong>afterward</strong>, shaped to the current need, and they are not references, so they do not live here unless you're told otherwise. They go to <code>output/documents/</code> (a deliverable), <code>03-decisions.md</code> (a decision), <code>plans/</code> (a plan), or simply into the conversation.</p>
+<h3 id="ongoing">ongoing/</h3>
+<p>Operational runbooks and living process documents — things that describe how to do recurring operations, not one-time plans.</p>
+<h3 id="journal">journal/</h3>
+<p>Historical archives. When status updates, decision logs, or phase details get long, rotate the old content here, and add a row to <code>ARCHIVE-MAP.md</code>. Useful for understanding how the project evolved, but rarely loaded. (Whole files that are past go to an <code>archive/</code> subdirectory instead; <code>journal/</code> is for content rotated out of the living top-level files.)</p>
+<h3 id="output">output/</h3>
+<p>Finished or near-finished deliverables — things the agent produced that you'll use, share, or submit. Organized into subdirectories by type:</p>
+<ul>
+<li><strong>documents/</strong> — Reports, memos, proposals, analyses, written deliverables. Summaries and syntheses distilled from <code>reference/</code> material belong here when they are deliverables. Project-specific outputs like reviews or reports can go here or in their own subdirectory under <code>output/</code> — whatever feels natural.</li>
+<li><strong>diagrams/</strong> — Flowcharts, org charts, architecture visuals, process maps.</li>
+<li><strong>images/</strong> — Generated images, screenshots, visual assets.</li>
+<li><strong>data/</strong> — Spreadsheets, CSVs, analysis results, data exports.</li>
+</ul>
+<p>The subdirectories are suggestions — use what fits your project, ignore what doesn't, add new ones if needed.</p>
+<h3 id="scratch">scratch/</h3>
+<p>Working artifacts: drafts, explorations, calculations, intermediate outputs. When something in scratch matures, graduate it to <code>plans/</code>, <code>reference/</code>, or <code>output/</code>. When it's no longer useful, delete it.</p>
+<h2 id="how-agents-should-use-this">How Agents Should Use This</h2>
 <p>If you're an AI agent reading this, here's the protocol:</p>
-
-<h3>Creating a New Project KB</h3>
+<h3 id="creating-a-new-project-kb">Creating a New Project KB</h3>
 <p>When the user starts a new project or you determine one is needed:</p>
 <ol>
-  <li>Create a sibling directory named after the project, and copy in <strong>only the project files</strong>: <code>00-project-brief.md</code>, <code>02-status.md</code>, <code>03-decisions.md</code>, <code>04-backlog.md</code>, <code>DOCUMENT-MAP.md</code>, <code>ARCHIVE-MAP.md</code>, plus the <code>plans/</code> and <code>reference/</code> directories.</li>
-  <li><strong>Do NOT copy <code>README.md</code>, <code>README.html</code>, or <code>project-template.zip</code> into the new project</strong> — those document the template <em>itself</em>, not any project. A project's <code>00-project-brief.md</code> is its README (the single orient-me document), and <code>DOCUMENT-MAP.md</code> is its canonical entry point. (A project may add its own <code>README.md</code> later if it has a real need &mdash; e.g. it gets published to a git remote &mdash; but it is never copied from the template.)</li>
-  <li>Fill in <code>00-project-brief.md</code> based on what you know from the conversation.</li>
-  <li>Update <code>DOCUMENT-MAP.md</code> with the project name in the directory tree.</li>
-  <li>The remaining files can stay as templates until content is needed.</li>
+<li>Create a sibling directory named after the project, and copy in <strong>only the project files</strong>: <code>00-project-brief.md</code>, <code>02-status.md</code>, <code>03-decisions.md</code>, <code>04-backlog.md</code>, <code>DOCUMENT-MAP.md</code>, <code>ARCHIVE-MAP.md</code>, plus the <code>plans/</code>, <code>reference/</code>, <code>output/</code>, <code>ongoing/</code>, <code>journal/</code>, and <code>scratch/</code> directories.</li>
+<li><strong>Do NOT copy <code>README.md</code>, <code>README.html</code>, or <code>project-template.zip</code> into the new project</strong> — those document the template <em>itself</em>, not any project. A project's <code>00-project-brief.md</code> is its README (the single orient-me document), and <code>DOCUMENT-MAP.md</code> is its canonical entry point. (A project may add its own <code>README.md</code> later if it has a real need — e.g. it gets published to a git remote — but it is never copied from the template.)</li>
+<li>Fill in <code>00-project-brief.md</code> based on what you know from the conversation.</li>
+<li>Update <code>DOCUMENT-MAP.md</code> with the project name in the directory tree.</li>
+<li>Add a row for the project to <code>PROJECTS-MAP.md</code> at the top level of the knowledge base. If that file does not exist, offer to create it.</li>
+<li>The remaining files can stay as templates until content is needed.</li>
 </ol>
-
-<h3>Loading an Existing Project KB</h3>
+<h3 id="loading-an-existing-project-kb">Loading an Existing Project KB</h3>
 <ol>
-  <li><strong>Start with <code>DOCUMENT-MAP.md</code></strong> to understand what files exist and when to load them.</li>
-  <li><strong>Always read <code>00-project-brief.md</code></strong> at the start of any conversation about this project.</li>
-  <li><strong>Load Tier 2 files based on the task:</strong>
-    <ul>
-      <li>Doing active work? Load <code>02-status.md</code>.</li>
-      <li>Making implementation decisions? Load <code>03-decisions.md</code>.</li>
-      <li>Planning or brainstorming? Load <code>04-backlog.md</code>.</li>
-    </ul>
-  </li>
-  <li><strong>Load plans/reference on demand</strong> &mdash; only when the conversation is specifically about that topic.</li>
-  <li><strong>Load <code>ARCHIVE-MAP.md</code> only when going back into history</strong> &mdash; something past is referenced, or the question is how the project got here. Archived files are otherwise out of scope, and searches can skip them (e.g. <code>grep --exclude-dir=archive</code>).</li>
-  <li><strong>Don't load everything.</strong> The whole point is selective loading. If you're answering a quick question, the brief is probably enough.</li>
+<li><strong>Find the project in <code>PROJECTS-MAP.md</code></strong>, at the top level of the knowledge base. If the name could mean more than one project, ask.</li>
+<li><strong>Start with <code>DOCUMENT-MAP.md</code></strong> to understand what files exist and when to load them.</li>
+<li><strong>Always read <code>00-project-brief.md</code></strong> at the start of any conversation about this project.</li>
+<li><strong>Load Tier 2 files based on the task:</strong>
+<ul>
+<li>Doing active work? Load <code>02-status.md</code>.</li>
+<li>Making implementation decisions? Load <code>03-decisions.md</code>.</li>
+<li>Planning or brainstorming? Load <code>04-backlog.md</code>.</li>
+</ul>
+</li>
+<li><strong>Load plans/reference on demand</strong> — only when the conversation is specifically about that topic.</li>
+<li><strong>Load <code>ARCHIVE-MAP.md</code> only when going back into history</strong> — something past is referenced, or the question is how the project got here. Archived files are otherwise out of scope, and searches can skip them (e.g. <code>grep --exclude-dir=archive</code>).</li>
+<li><strong>Don't load everything.</strong> The whole point is selective loading. If you're answering a quick question, the brief is probably enough.</li>
 </ol>
-
-<h3>Writing Back</h3>
+<h3 id="writing-back">Writing Back</h3>
 <p>When you produce knowledge worth keeping:</p>
 <ul>
-  <li>Implementation plans go in <code>plans/</code>.</li>
-  <li>Research, deep dives, and investigations go in <code>reference/</code> <strong>in full, as the first write</strong> &mdash; before any summary exists. Then synthesize or summarize for the need at hand. The synthesis goes to <code>output/</code>, <code>03-decisions.md</code>, <code>plans/</code>, or the conversation &mdash; never to <code>reference/</code> unless directed otherwise.</li>
-  <li>Finished deliverables go in <code>output/</code> (documents, diagrams, images, data as appropriate).</li>
-  <li>Decisions go in <code>03-decisions.md</code> (brief entry) with detailed analysis linked from <code>plans/</code> or <code>reference/</code>.</li>
-  <li>Update <code>DOCUMENT-MAP.md</code> when adding new files.</li>
-  <li>When something is past, archive it (see Archiving): move it to the <code>archive/</code> beside it, drop its <code>DOCUMENT-MAP.md</code> row, add an <code>ARCHIVE-MAP.md</code> row, and update references to it in the live files.</li>
-  <li>Update <code>02-status.md</code> when phase status changes.</li>
-  <li>Use <code>scratch/</code> for intermediate work that might graduate later.</li>
-  <li>If the KB lives in Google Drive or similar cloud storage, follow the update procedure and deliverable formats in <a href="#alternative-setup-google-drive-or-similar">Alternative Setup: Google Drive or Similar</a>.</li>
+<li>Implementation plans go in <code>plans/</code>.</li>
+<li>Research, deep dives, and investigations go in <code>reference/</code> <strong>in full, as the first write</strong> — before any summary exists. Then synthesize or summarize for the need at hand. The synthesis goes to <code>output/</code>, <code>03-decisions.md</code>, <code>plans/</code>, or the conversation — never to <code>reference/</code> unless directed otherwise.</li>
+<li>Finished deliverables go in <code>output/</code> (documents, diagrams, images, data as appropriate).</li>
+<li>Decisions go in <code>03-decisions.md</code> (brief entry) with detailed analysis linked from <code>plans/</code> or <code>reference/</code>.</li>
+<li>Update <code>DOCUMENT-MAP.md</code> when adding new files.</li>
+<li>Update <code>PROJECTS-MAP.md</code> when a project is added, renamed, moved, or retired.</li>
+<li>When something is past, archive it (see Archiving): move it to the <code>archive/</code> beside it, drop its <code>DOCUMENT-MAP.md</code> row, add an <code>ARCHIVE-MAP.md</code> row, and update references to it in the live files.</li>
+<li>Update <code>02-status.md</code> when phase status changes.</li>
+<li>Use <code>scratch/</code> for intermediate work that might graduate later.</li>
+<li>If the KB lives in Google Drive or similar cloud storage, follow the update procedure and deliverable formats in <a href="#alternative-setup-google-drive-or-similar">Alternative Setup: Google Drive or Similar</a>.</li>
 </ul>
-
-<h2>Design Principles</h2>
-
-<div class="principle">
-  <strong>Files are the source of truth.</strong>
-  Not chat logs, not memory systems, not databases. Files on disk that any tool can read.
-</div>
-
-<div class="principle">
-  <strong>Predict where things go.</strong>
-  Anyone (human or agent) should be able to guess where a piece of information lives without consulting an index. Plans are in <code>plans/</code>. Decisions are in <code>03-decisions.md</code>. Reference material is in <code>reference/</code>.
-</div>
-
-<div class="principle">
-  <strong>Concise over comprehensive.</strong>
-  Every file should be as short as it can be while remaining useful. If a document is getting long, split it or archive the old parts. <code>reference/</code> is the deliberate exception: a reference is as complete as possible, and the conciseness lives in the summaries derived from it.
-</div>
-
-<div class="principle">
-  <strong>Evolve, don't ossify.</strong>
-  The structure serves the project, not the other way around. Add directories if your project needs them. Remove files that aren't pulling their weight. The template is a starting point.
-</div>
-
-<h2>Optional Extensions</h2>
+<h2 id="design-principles">Design Principles</h2>
+<p><strong>Files are the source of truth.</strong> Not chat logs, not memory systems, not databases. Files on disk that any tool can read.</p>
+<p><strong>Predict where things go.</strong> Anyone (human or agent) should be able to guess where a piece of information lives without consulting an index. Plans are in <code>plans/</code>. Decisions are in <code>03-decisions.md</code>. Reference material is in <code>reference/</code>.</p>
+<p><strong>Concise over comprehensive.</strong> Every file should be as short as it can be while remaining useful. If a document is getting long, split it or archive the old parts. <code>reference/</code> is the deliberate exception: a reference is as complete as possible, and the conciseness lives in the summaries derived from it.</p>
+<p><strong>Evolve, don't ossify.</strong> The structure serves the project, not the other way around. Add directories if your project needs them. Remove files that aren't pulling their weight. The template is a starting point.</p>
+<h2 id="optional-extensions">Optional Extensions</h2>
 <p>Some projects benefit from additional files not in the base template:</p>
 <ul>
-  <li><strong>CLAUDE.md</strong> or <strong>AGENT-CONTEXT.md</strong> &mdash; Agent-specific bootstrap instructions or project-relevant personal context. Useful when the project has specific agent behaviors or constraints.</li>
-  <li><strong>PROJECT-INSTRUCTIONS.md</strong> &mdash; If using Claude Projects (the web UI), this can hold the canonical copy of custom instructions that get pasted into the UI.</li>
-  <li><strong>thoughts/</strong> &mdash; Longer-form thinking documents, explorations that aren't plans yet.</li>
+<li><strong>CLAUDE.md</strong> or <strong>AGENT-CONTEXT.md</strong> — Agent-specific bootstrap instructions or project-relevant personal context. Useful when the project has specific agent behaviors or constraints.</li>
+<li><strong>PROJECT-INSTRUCTIONS.md</strong> — If using Claude Projects (the web UI), this can hold the canonical copy of custom instructions that get pasted into the UI.</li>
+<li><strong>thoughts/</strong> — Longer-form thinking documents, explorations that aren't plans yet.</li>
 </ul>
+    </main>
+  </div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = document.getElementById("theme");
+    var system = window.matchMedia("(prefers-color-scheme: dark)");
 
+    function isDark() {
+      return root.dataset.theme ? (root.dataset.theme === "dark") : system.matches;
+    }
+    function label() {
+      theme.textContent = isDark() ? "Light mode" : "Dark mode";
+    }
+    theme.addEventListener("click", function () {
+      root.dataset.theme = isDark() ? "light" : "dark";
+      label();
+    });
+    system.addEventListener("change", label);
+    label();
+    theme.hidden = false;
+
+    // Clipboard access can be missing, for example on a plain http page. No button is shown then.
+    if (!navigator.clipboard) {
+      return;
+    }
+    document.querySelectorAll(".copy").forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var text = button.parentElement.querySelector("code").textContent;
+        navigator.clipboard.writeText(text).then(
+          function () { button.textContent = "Copied"; },
+          function () { button.textContent = "Copy failed"; }
+        ).then(function () {
+          setTimeout(function () { button.textContent = "Copy"; }, 2000);
+        });
+      });
+    });
+  })();
+</script>
 </body>
 </html>

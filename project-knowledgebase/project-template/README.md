@@ -22,28 +22,34 @@ C:\Users\you\Documents\KnowledgeBase\project-template\      (Windows)
 ~/KnowledgeBase/project-template/                            (macOS)
 ```
 
-The template stays here as a reference. When you (or your agent) start a new project, the agent copies the template directory, renames it, and fills in the files from your conversation.
+If you can, choose a path without spaces. It makes the Claude Code setup in step 3 simpler.
+
+The template stays here as a reference. When you (or your agent) start a new project, the agent creates a new directory beside it, copies in the project files (not the template's own README), and fills them in from your conversation. The steps are in [Creating a New Project KB](#creating-a-new-project-kb).
 
 ### 2. Configure Your Agent
 
-Your agent needs to know where KB directories live and how to use them. Add the following to your agent's persistent instructions, replacing `<YOUR_KB_PATH>` with your actual path:
+Your agent needs to know where KB directories live and how to use them. Add the following to your agent's persistent instructions, replacing `YOUR_KB_PATH` with your actual path (keep the ticks):
 
 ```
-My project knowledge base is stored at <YOUR_KB_PATH>.
-Each subdirectory is a project KB. The `project-template` directory
-contains the blank template — copy it to create a new project KB.
-To understand any project, start with its DOCUMENT-MAP.md — it indexes
+My project knowledge base is stored at `YOUR_KB_PATH`.
+Each subdirectory is a project KB, except `project-template`, which is
+the blank template. To create a new project KB, follow "Creating a New
+Project KB" in project-template/README.md.
+
+At the start of every conversation, read PROJECTS-MAP.md at the top
+level of the knowledge base directory, unless it is already loaded. It
+lists every project and where it lives; use it to work out which project
+I mean. If it is missing, offer to create it. Update it when a project
+is added, renamed, moved, or retired.
+
+To understand any project, start with its DOCUMENT-MAP.md, which indexes
 all files and describes when to load each one.
 ```
 
-For example, a Windows user with their knowledge base in their Documents folder would use:
+For example, a Windows user with their knowledge base in their Documents folder would start the block with:
 
 ```
-My project knowledge base is stored at C:\Users\jane\Documents\KnowledgeBase.
-Each subdirectory is a project KB. The `project-template` directory
-contains the blank template — copy it to create a new project KB.
-To understand any project, start with its DOCUMENT-MAP.md — it indexes
-all files and describes when to load each one.
+My project knowledge base is stored at `C:\Users\jane\Documents\KnowledgeBase`.
 ```
 
 Where you add this depends on your agent:
@@ -52,7 +58,42 @@ Where you add this depends on your agent:
 - **claude.ai / Claude Desktop / Claude Mobile:** Add it to your **Profile Instructions** (click your initials → Settings → "Instructions for Claude"). This applies to all conversations. Alternatively, add it to a specific **Project's instructions** if you only want it scoped to that project. See [Anthropic's personalization guide](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) and [Projects guide](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) for details.
 - **Other agents:** Consult your agent's documentation for how to add persistent system-level instructions.
 
-That's it. Your agent can discover the template, copy it for new projects, and fill in the files based on your conversations.
+### 3. Create the Projects Map
+
+Once the instructions are saved, start a new conversation and paste this once, replacing `YOUR_KB_PATH` with your actual path (keep the ticks):
+
+```
+Set up my project knowledge base at `YOUR_KB_PATH`. Read
+project-template/README.md there, then create PROJECTS-MAP.md at the
+top level of that directory, using the format in that README.
+If project KBs already exist there, fill in a row for each from its
+00-project-brief.md. Ask me what else I call each project and where its
+related files live, and show me the rows before you write the file.
+If there are none yet, create the map with an empty table.
+If you are Claude Code, then offer to add the import line for that file
+to my ~/.claude/CLAUDE.md: `@` followed by its full path, outside any
+code block and without ticks or quotes, with a backslash before each
+space, and with forward slashes on Windows.
+```
+
+**Claude Code only:** the map should load automatically in every session, through an import line in your `~/.claude/CLAUDE.md`. The prompt above has Claude Code offer to add it for you, which is the easiest way to get it right. To add it yourself once the map exists, put it on its own line, outside any code block:
+
+```
+@/home/you/KnowledgeBase/PROJECTS-MAP.md
+```
+
+**If the path contains spaces, put a backslash before each one:**
+
+```
+@/home/you/My\ Documents/KnowledgeBase/PROJECTS-MAP.md
+@C:/Users/jane/My\ Documents/KnowledgeBase/PROJECTS-MAP.md
+```
+
+> **Warning:** do not put quotes or backticks around the path. Claude Code ignores the import if you do. On Windows, use forward slashes between folders, as above; the only backslashes are the ones before spaces.
+
+If you already use an earlier version of this template, replace your `project-template` directory and your instruction block with the current ones, then paste the same prompt.
+
+That's it. Your agent can now find your projects, create new ones, and fill in the files based on your conversations.
 
 ### Using KB Directories as Claude Projects
 
@@ -85,19 +126,29 @@ On Team and Enterprise plans, Google Drive does not appear in the connector list
 
 ### 3. Configure Your Agent
 
-Add the following to your **Profile Instructions**, or to a **Project's instructions** to scope it to one project, replacing `<YOUR_KB_FOLDER>` with the name of your folder (for example `KnowledgeBase`). Use it in place of the block in [Setup](#2-configure-your-agent), not in addition to it. The agent reads these instructions in every conversation but does not reload this README, so the block carries the working rules in full.
+Add the following to your **Profile Instructions**, or to a **Project's instructions** to scope it to one project, replacing `YOUR_KB_FOLDER` with the name of your folder, for example `KnowledgeBase` (keep the ticks). Use it in place of the block in [Setup](#2-configure-your-agent), not in addition to it. The agent reads these instructions in every conversation but does not reload this README, so the block carries the working rules in full.
 
 ```
 My project knowledge base is stored in Google Drive, in the folder
-"<YOUR_KB_FOLDER>". Reach it with the Google Drive connector. If more
+`YOUR_KB_FOLDER`. Reach it with the Google Drive connector. If more
 than one folder has that name, ask me which one. Each sub-folder is one
-project's KB. The `project-template` folder contains the blank template;
-its README.md explains how to create a new project KB from it.
+project's KB, except `project-template`, which is the blank template. To
+create a new project KB, follow "Creating a New Project KB" in
+project-template/README.md.
+
+Before doing anything that involves one of my projects, read
+PROJECTS-MAP.md at the top level of the knowledge base folder. It lists
+every project and where it lives; use it to work out which project I
+mean. If it is missing, offer to create it. Update it when a project is
+added, renamed, moved, or retired.
+
 To understand any project, start with its DOCUMENT-MAP.md, which indexes
 all files and describes when to load each one.
 
-If the Google Drive connector is not available in this conversation,
-tell me and stop. Do not work from memory or create local files instead.
+If a request involves one of my projects and the Google Drive connector
+is not available in this conversation, tell me and stop. Do not work
+from memory or create local files instead. Anything that does not
+involve a project does not need the connector.
 
 FINDING AND NAMING FILES
 - Refer to KB files by name and path (for example `plans/api-design.md`),
@@ -138,8 +189,23 @@ unless I ask for another format: a Google Doc for a written document, a
 Google Sheet for tabular data, Google Slides for a presentation. Change
 an existing Google file in place so its link stays the same. If you
 cannot edit it in place, tell me instead of creating a second copy.
-The KB documents themselves (the top-level files, `plans/`, `reference/`,
-`ongoing/`, `journal/`, `scratch/`) stay Markdown.
+`PROJECTS-MAP.md` and the KB documents (the top-level files, `plans/`,
+`reference/`, `ongoing/`, `journal/`, `scratch/`) stay Markdown.
+```
+
+### 4. Create the Projects Map
+
+Start a new conversation, turn the Google Drive connector on, and paste this once, replacing `YOUR_KB_FOLDER` with the name of your folder (keep the ticks):
+
+```
+Set up my project knowledge base in the Google Drive folder
+`YOUR_KB_FOLDER`. Read project-template/README.md there, then create
+PROJECTS-MAP.md at the top level of that folder, using the format in
+that README.
+If project KBs already exist there, fill in a row for each from its
+00-project-brief.md. Ask me what else I call each project and where its
+related files live, and show me the rows before you write the file.
+If there are none yet, create the map with an empty table.
 ```
 
 ### Why Updates Work This Way
@@ -150,7 +216,7 @@ The Drive connector can create, rename, move, and trash a file, but it cannot ch
 - **Names are not unique in Drive.** Two files called `02-status.md`, or `02-status.md` and `02-Status.md`, can sit in the same folder, and an agent that finds two cannot tell which is live. The case-insensitive check before every create and rename is what prevents it.
 - **Old versions go to Drive's trash.** You can restore them from there until Drive deletes them, 30 days after they were trashed. The agent cannot restore a trashed file itself, which is the reason it checks the new version first.
 - **Each update asks for approval three times by default**, once each for the create, the trash, and the rename. Under **Customize > Connectors > Google Drive > Tool permissions**, each tool can be set to **Always allow**, **Needs approval**, or **Blocked**. Allowing create and rename while leaving trash on **Needs approval** cuts this to one prompt per update, at the step that matters. On Team and Enterprise plans, Owners decide whether members may skip approvals.
-- **One conversation at a time per file.** Two conversations that update the same document replace each other's work, because each writes back the whole file it read.
+- **One conversation at a time per file.** Two conversations that update the same document replace each other's work, because each writes back the whole file it read. This matters most for `PROJECTS-MAP.md`, which every project shares.
 
 ### Deliverables as Google Files
 
@@ -164,15 +230,28 @@ The KB documents themselves are deliberately not Google Docs. Converting Markdow
 
 Context windows are finite. The template is organized around a loading strategy:
 
+- **Before any project:** `PROJECTS-MAP.md`, at the top level of the knowledge base. It says which projects exist and where each one lives.
 - **Tier 1 (always load):** `00-project-brief.md` — enough to orient any conversation in under 500 words.
 - **Tier 2 (load for working sessions):** `02-status.md`, `03-decisions.md`, `04-backlog.md` — progressively deeper context pulled in when relevant.
 - **Topic-specific (load on demand):** `plans/`, `reference/` — detailed docs pulled in only when working on that specific area.
 
-An agent starting a new conversation reads the brief. If the conversation turns to active implementation, it pulls in status and decisions. If it needs the specifics of a particular subsystem, it reads the relevant plan or reference doc. The `DOCUMENT-MAP.md` file tells it what exists and when to load each document.
+An agent starting a new conversation uses the projects map to find the right project, then reads its brief. If the conversation turns to active implementation, it pulls in status and decisions. If it needs the specifics of a particular subsystem, it reads the relevant plan or reference doc. The `DOCUMENT-MAP.md` file tells it what exists and when to load each document.
 
-This means a quick question costs ~500 tokens of context. A deep implementation session might load 3-5 documents. Nothing loads everything.
+This means a quick question costs ~500 tokens of context, plus the projects map. A deep implementation session might load 3-5 documents. Nothing loads everything.
 
 ## Directory Structure
+
+The knowledge base as a whole:
+
+```
+KnowledgeBase/
+  PROJECTS-MAP.md        - Every project and where it lives (read first)
+  project-template/      - The blank template
+  your-project/          - One directory per project
+  another-project/
+```
+
+Each project:
 
 ```
 your-project/
@@ -196,6 +275,28 @@ your-project/
 ```
 
 ## File Roles
+
+### PROJECTS-MAP.md (Top Level of the Knowledge Base)
+
+The list of every project and where it lives. It sits beside the project directories, not inside one, and it is how an agent works out which project you mean. Start it from this:
+
+```
+# Projects Map
+
+Every project in this knowledge base and where it lives.
+
+| Project | Also called | KB directory | Related locations | What it is |
+|---------|-------------|--------------|-------------------|------------|
+
+## Notes
+```
+
+- **Also called:** nicknames, abbreviations, and former names you might use in conversation.
+- **Related locations:** where the project's other files live, such as a code repository or a shared folder.
+- **What it is:** one line. For a retired project, start it with "Retired."
+- **Notes:** boundaries between similar projects, and names that could mean more than one. If a name is ambiguous, the agent should ask.
+
+Keep it short, because it loads in every conversation. It says what each project is, never how it is going: status belongs in that project's `02-status.md`.
 
 ### 00-project-brief.md (Tier 1 — Always Loaded)
 
@@ -281,23 +382,25 @@ If you're an AI agent reading this, here's the protocol:
 
 When the user starts a new project or you determine one is needed:
 
-1. Create a sibling directory named after the project, and copy in **only the project files**: `00-project-brief.md`, `02-status.md`, `03-decisions.md`, `04-backlog.md`, `DOCUMENT-MAP.md`, `ARCHIVE-MAP.md`, plus the `plans/` and `reference/` directories.
+1. Create a sibling directory named after the project, and copy in **only the project files**: `00-project-brief.md`, `02-status.md`, `03-decisions.md`, `04-backlog.md`, `DOCUMENT-MAP.md`, `ARCHIVE-MAP.md`, plus the `plans/`, `reference/`, `output/`, `ongoing/`, `journal/`, and `scratch/` directories.
 2. **Do NOT copy `README.md`, `README.html`, or `project-template.zip` into the new project** — those document the template *itself*, not any project. A project's `00-project-brief.md` is its README (the single orient-me document), and `DOCUMENT-MAP.md` is its canonical entry point. (A project may add its own `README.md` later if it has a real need — e.g. it gets published to a git remote — but it is never copied from the template.)
 3. Fill in `00-project-brief.md` based on what you know from the conversation.
 4. Update `DOCUMENT-MAP.md` with the project name in the directory tree.
-5. The remaining files can stay as templates until content is needed.
+5. Add a row for the project to `PROJECTS-MAP.md` at the top level of the knowledge base. If that file does not exist, offer to create it.
+6. The remaining files can stay as templates until content is needed.
 
 ### Loading an Existing Project KB
 
-1. **Start with `DOCUMENT-MAP.md`** to understand what files exist and when to load them.
-2. **Always read `00-project-brief.md`** at the start of any conversation about this project.
-3. **Load Tier 2 files based on the task:**
+1. **Find the project in `PROJECTS-MAP.md`**, at the top level of the knowledge base. If the name could mean more than one project, ask.
+2. **Start with `DOCUMENT-MAP.md`** to understand what files exist and when to load them.
+3. **Always read `00-project-brief.md`** at the start of any conversation about this project.
+4. **Load Tier 2 files based on the task:**
    - Doing active work? Load `02-status.md`.
    - Making implementation decisions? Load `03-decisions.md`.
    - Planning or brainstorming? Load `04-backlog.md`.
-4. **Load plans/reference on demand** — only when the conversation is specifically about that topic.
-5. **Load `ARCHIVE-MAP.md` only when going back into history** — something past is referenced, or the question is how the project got here. Archived files are otherwise out of scope, and searches can skip them (e.g. `grep --exclude-dir=archive`).
-6. **Don't load everything.** The whole point is selective loading. If you're answering a quick question, the brief is probably enough.
+5. **Load plans/reference on demand** — only when the conversation is specifically about that topic.
+6. **Load `ARCHIVE-MAP.md` only when going back into history** — something past is referenced, or the question is how the project got here. Archived files are otherwise out of scope, and searches can skip them (e.g. `grep --exclude-dir=archive`).
+7. **Don't load everything.** The whole point is selective loading. If you're answering a quick question, the brief is probably enough.
 
 ### Writing Back
 
@@ -307,6 +410,7 @@ When you produce knowledge worth keeping:
 - Finished deliverables go in `output/` (documents, diagrams, images, data as appropriate).
 - Decisions go in `03-decisions.md` (brief entry) with detailed analysis linked from `plans/` or `reference/`.
 - Update `DOCUMENT-MAP.md` when adding new files.
+- Update `PROJECTS-MAP.md` when a project is added, renamed, moved, or retired.
 - When something is past, archive it (see Archiving): move it to the `archive/` beside it, drop its `DOCUMENT-MAP.md` row, add an `ARCHIVE-MAP.md` row, and update references to it in the live files.
 - Update `02-status.md` when phase status changes.
 - Use `scratch/` for intermediate work that might graduate later.
