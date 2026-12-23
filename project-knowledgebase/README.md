@@ -5,6 +5,24 @@ directory template that implements it. The idea: give every project a small, pre
 plain files on disk that an agent can load *selectively*, so each new conversation starts oriented
 instead of cold.
 
+## Start here
+
+1. **Create a directory** to hold all your project knowledge bases, for example `KnowledgeBase` in
+   your home or Documents folder. A path without spaces is easiest. If you use claude.ai in a
+   browser, create it as a folder in Google Drive instead.
+2. **Download** [`project-template.zip`](./project-template.zip?raw=true), unzip it, and put the
+   `project-template` folder inside that directory.
+3. **Follow the setup guide** for the agent you use:
+   - Claude Code, Cowork, or any agent that can read files on your computer:
+     [Setup](./project-template/README.md#2-configure-your-agent)
+   - claude.ai in a browser:
+     [Google Drive setup](./project-template/README.md#2-connect-google-drive)
+
+   The guide gives you two things to paste: instructions your agent keeps, and a one-time prompt
+   that creates your projects map.
+4. **Ask your agent** to create a knowledge base for your first project. It copies the right files
+   from the template and fills them in from your conversation.
+
 ## The concept
 
 AI agents lose context between conversations. Every new session starts from nothing, and project
@@ -39,17 +57,8 @@ The loading tiers, concretely:
 
 | Path | What it is |
 |------|------------|
-| [`project-template/`](./project-template/) | The blank KB template -- the directory you copy to start a new project KB. Its own [`README.md`](./project-template/README.md) is the full guide: setup, agent configuration, per-file roles, and the agent protocol for creating and loading KBs. [`README.html`](./project-template/README.html) is a styled, shareable render of the same. |
+| [`project-template/`](./project-template/) | The blank template your agent starts each new project from. Its own [`README.md`](./project-template/README.md) is the full guide: setup, agent configuration, per-file roles, and the agent protocol for creating and loading KBs. [`README.html`](./project-template/README.html) is a styled, shareable render of the same. |
 | [`project-template.zip`](./project-template.zip) | The same template as a single downloadable file, for handing to someone else. Unpacks to `project-template/`. Rebuild it from the directory whenever the template changes (see below) so the two never drift. |
-
-## Using it
-
-1. **Place** `project-template/` in the directory where your project KBs will live.
-2. **Tell your agent** where that directory is. The template README has copy-paste instructions for
-   Claude Code, claude.ai, Cowork, and other agents.
-3. **Create the projects map** by pasting the one-time prompt from the template README.
-4. **Start a project** by asking your agent to create a KB for it. It copies only the project files:
-   `README.md` and `README.html` document the template itself and stay behind.
 
 ## Maintenance notes
 
