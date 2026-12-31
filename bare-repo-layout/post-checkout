@@ -1,0 +1,53 @@
+#!/bin/sh
+# post-checkout, for a project in the bare-repo layout (<project>/.bare is the git
+# directory, <project>/.git a file pointing at it, worktrees as folders).
+#
+# On `git worktree add` (git passes the null ref as the previous HEAD), give the new
+# worktree a .serena/ folder that shares Serena's memories and project.yml with every
+# other worktree through symlinks to <project>/.serena/, while its cache stays its own:
+# two sessions sharing one cache lose each other's entries.
+#
+# The links are relative, so the project folder can be moved. A worktree outside the
+# project folder gets absolute links.
+#
+# Does nothing on any other checkout, nothing if <project>/.serena does not exist, and
+# never replaces anything already there. Always exits 0, so it can never fail a checkout.
+
+case "$1" in
+  *[!0]*) exit 0 ;;  # previous HEAD is a real commit: an ordinary checkout, not a new worktree
+esac
+
+common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
+project=$(dirname "$common")
+shared="$project/.serena"
+[ -d "$shared" ] || exit 0
+
+worktree=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+mkdir -p "$worktree/.serena" || exit 0
+
+# The path from <worktree>/.serena/ to the shared folder: one ../ for .serena/ itself,
+# and one for each folder between the worktree and the project.
+target=$shared
+case "$worktree" in
+  "$project"/*)
+    target=../
+    rest=${worktree#"$project"/}
+    while :; do
+      target="../$target"
+      case "$rest" in
+        */*) rest=${rest#*/} ;;
+        *) break ;;
+      esac
+    done
+    target="${target}.serena"
+    ;;
+esac
+
+for item in memories project.yml; do
+  [ -e "$shared/$item" ] || continue
+  if [ ! -e "$worktree/.serena/$item" ] && [ ! -L "$worktree/.serena/$item" ]; then
+    ln -s "$target/$item" "$worktree/.serena/$item"
+  fi
+done
+
+exit 0
